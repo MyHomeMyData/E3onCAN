@@ -1,4 +1,4 @@
-﻿"""
+"""
    Copyright 2023 abnoname
    
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,7 +16,7 @@
 
 E3Enums = {
     "name": "Open3E Enumerations",
-    "Version": "20261029",
+    "Version": "20261116",
     "Errors" : {
         0:"NoErrorAvailable",
         1:"InterruptionFlowTemperatureSensor",
@@ -2511,6 +2511,13 @@ E3Enums = {
         63 : "APARTMENTTRANSFERSTATION",
         64 : "DHWTS",
         65 : "VENTILATIONUNIT",
+        66 : "DCIOU",
+        67 : "HIOU",
+        68 : "SCUMASTER", # #1 new list
+        71 : "OCU", # #54 new list
+        72 : "OPCU", # #61 new list
+        73 : "DCIOU", # DeviceConnectionInputOutputUnit1 #66 new list
+        74 : "HIOU", # #67 new list
     },
 
     "GasTypes" : {

@@ -30,7 +30,7 @@ import E3onCANdatapointsE3100CB
 import Open3Ecodecs
 import E3onCANcodecs
 
-pgm_ver_str = 'V0.6.2 (2026-11-04)'
+pgm_ver_str = 'V0.7.0 (2026-11-28)'
 
 tsNextDecoding = {}
 
@@ -59,6 +59,10 @@ def decodeData(device, canid, ts, did, databytes):
     if tsGap == 0 or tsNow >= tsNextDecoding[didStr]:
         tsNextDecoding[didStr] = tsNow + tsGap
         key = f"{didStr}.{str(didLen)}"
+        if (not key in dataIdentifiers) and (f"{didStr}.0" in dataIdentifiers) and (1 <= didLen <= Open3Edatapoints.dataIdentifiers["dids"][did].string_len):
+            # no codec for this length: use variant with variable length (length 0), e.g. text plus terminating NUL.
+            # The length of the general data point is the upper limit.
+            key = f"{didStr}.0"
         if key in dataIdentifiers:
             try:
                 topicPf = ''    # clear topic Prefix

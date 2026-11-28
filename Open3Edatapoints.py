@@ -22,7 +22,7 @@ from Open3Ecodecs import *
 
 dataIdentifiers = {
     "name": "general", 
-    "Version": "20261101",
+    "Version": "20261128",
     "dids" : 
     {
         256 : O3EComplexType(36, "BusIdentification", [O3EByteVal(1, "BusAddress"), O3EEnum(1, "BusType", "BusTypes"), O3EEnum(1, "DeviceProperty", "Devices"), O3EEnum(1, "DeviceFunction", "Devices"), O3ESoftVers(8, "SW-Version", desc="??.???.YYcw.ver"), O3ESoftVers(8, "HW-Version"), O3EUtf8(16, "VIN")], desc="Device infos", acc="ro"),
@@ -57,12 +57,12 @@ dataIdentifiers = {
         289 : O3EComplexType(9, "MixerThreeCircuitReturnTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], desc="Heating circuit 3: Actual return temperature value", acc="ro"),
         290 : O3EComplexType(9, "MixerFourCircuitFlowTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], desc="Heating circuit 4: Actual flow temperature value", acc="ro"),
         291 : O3EComplexType(9, "MixerFourCircuitReturnTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], desc="Heating circuit 4: Actual return temperature value", acc="ro"),
-        318 : O3EComplexType(9, "WaterPressureSensor", [O3EInt16(2, "Actual", signed=True, unit="hPa"), O3EInt16(2, "Minimum", signed=True, unit="hPa"), O3EInt16(2, "Maximum", signed=True, unit="hPa"), O3EInt16(2, "Average", signed=True, unit="hPa"), O3EEnum(1, "SensorStatus", "SensorStates")], desc="Actual pressure heat generator circulation", acc="ro"),
+        318 : O3EComplexType(9, "WaterPressureSensor", [O3EInt16(2, "Actual", signed=True, unit="bar"), O3EInt16(2, "Minimum", signed=True, unit="bar"), O3EInt16(2, "Maximum", signed=True, unit="bar"), O3EInt16(2, "Average", signed=True, unit="bar"), O3EEnum(1, "SensorStatus", "SensorStates")], desc="Actual pressure heat generator circulation", acc="ro"),
         320 : O3EComplexType(9, "PrimaryHeatExchangerLiquidTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], desc="Actual temperature primary heat exchanger inlet", acc="ro"),
         321 : O3EComplexType(9, "CompressorInletTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], desc="Actual temperature compressor inlet", acc="ro"),
-        322 : O3EComplexType(9, "CompressorInletPressureSensor", [O3EInt16(2, "Actual", scale=100, unit="hPa"), O3EInt16(2, "Minimum", scale=100, unit="hPa"), O3EInt16(2, "Maximum", scale=100, unit="hPa"), O3EInt16(2, "Average", scale=100, unit="hPa"), RawCodec(1, "Unknown")], desc="Actual pressure compressor inlet", acc="ro"),
+        322 : O3EComplexType(9, "CompressorInletPressureSensor", [O3EInt16(2, "Actual", scale=100, unit="bar"), O3EInt16(2, "Minimum", scale=100, unit="bar"), O3EInt16(2, "Maximum", scale=100, unit="bar"), O3EInt16(2, "Average", scale=100, unit="bar"), RawCodec(1, "Unknown")], desc="Actual pressure compressor inlet", acc="ro"),
         324 : O3EComplexType(9, "CompressorOutletTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], desc="Actual temperature compressor outlet", acc="ro"),
-        325 : O3EComplexType(9, "CompressorOutletPressureSensor", [O3EInt16(2, "Actual", scale=100, unit="hPa"), O3EInt16(2, "Minimum", scale=100, unit="hPa"), O3EInt16(2, "Maximum", scale=100, unit="hPa"), O3EInt16(2, "Average", scale=100, unit="hPa"), RawCodec(1, "Unknown")], desc="Actual pressure compressor outlet", acc="ro"),
+        325 : O3EComplexType(9, "CompressorOutletPressureSensor", [O3EInt16(2, "Actual", scale=100, unit="bar"), O3EInt16(2, "Minimum", scale=100, unit="bar"), O3EInt16(2, "Maximum", scale=100, unit="bar"), O3EInt16(2, "Average", scale=100, unit="bar"), RawCodec(1, "Unknown")], desc="Actual pressure compressor outlet", acc="ro"),
         327 : O3EComplexType(9, "OutdoorAirTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EByteVal(1, "Error")], acc="ro"),
         328 : O3EComplexType(9, "SupplyAirTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EByteVal(1, "Error")], acc="ro"),
         329 : O3EComplexType(9, "ExtractAirTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EByteVal(1, "Error")], acc="ro"),
@@ -86,7 +86,7 @@ dataIdentifiers = {
         378 : O3EComplexType(4, "PointOfCommonCouplingPhaseOne", [O3EInt16(2, "ActivePower", scale=1.0, signed=True), O3EInt16(2, "ReactivePower", scale=1.0, signed=True)], acc="ro"),
         379 : O3EComplexType(4, "PointOfCommonCouplingPhaseTwo", [O3EInt16(2, "ActivePower", scale=1.0, signed=True), O3EInt16(2, "ReactivePower", scale=1.0, signed=True)], acc="ro"),
         380 : O3EComplexType(4, "PointOfCommonCouplingPhaseThree", [O3EInt16(2, "ActivePower", scale=1.0, signed=True), O3EInt16(2, "ReactivePower", scale=1.0, signed=True)], acc="ro"),
-        381 : O3EComplexType(4, "CentralHeatingPump", [O3EByteVal(1, "State"), O3EInt8(1, "TargetValue", scale=1.0, unit="%"), O3EInt8(1, "Actual", scale=1.0), RawCodec(1, "Unknown")], desc="Status of the primary circuit pump", info="[Link](https://github.com/open3e/open3e/discussions/212)", acc="ro"),    # Unit %, MyHomeMyData, see discussion #212
+        381 : O3EComplexType(4, "CentralHeatingPump", [O3EByteVal(1, "State"), O3EInt8(1, "TargetValue", scale=1.0, unit="%"), O3EInt8(1, "Actual", scale=1.0, unit="%"), RawCodec(1, "Unknown")], desc="Status of the primary circuit pump", info="[Link](https://github.com/open3e/open3e/discussions/212)", acc="ro"),    # Unit %, MyHomeMyData, see discussion #212
         382 : O3EComplexType(5, "UnitsAndFormats", [O3EEnum(1, "Units", "Units"), O3EEnum(1, "DateFormat", "DateFormats"), O3EEnum(1, "TimeFormat", "TimeFormats"), O3EByteVal(1, "TimeZone"), RawCodec(1, "Unknown")], acc="ro"),
         386 : O3EByteVal(1, "DiverterValveTargetPosition", acc="rw"),
         388 : O3EInt8(1, "ElectronicExpansionValveOneTargetPositionPercent", scale=1.0, unit="%", desc="Target position expansion valve one (secondary heat exchanger outlet)", acc="rw"),
@@ -203,14 +203,14 @@ dataIdentifiers = {
         623 : O3EComplexType(181, "ServiceEngineer", [O3EUtf8(20, "Name"), O3EUtf8(15, "PreName"), O3EUtf8(20, "Street"), O3EUtf8(10, "StreetExtension"), O3EUtf8(7, "ZipCode"), O3EUtf8(15, "Region"), O3EUtf8(15, "City"), O3EUtf8(16, "Phone"), O3EUtf8(16, "Mobile"), O3EUtf8(30, "Email"), O3EEnum(1, "Country", "Countries"), O3EUtf8(16, "Identification Number")], acc="ro"),    # vizard\app\src\main\assets\one_click_configuration8.json
         624 : O3EComplexType(181, "TechnicalSupport", [O3EUtf8(20, "Name"), O3EUtf8(15, "PreName"), O3EUtf8(20, "Street"), O3EUtf8(10, "StreetExtension"), O3EUtf8(7, "ZipCode"), O3EUtf8(15, "Region"), O3EUtf8(15, "City"), O3EUtf8(16, "Phone"), O3EUtf8(16, "Mobile"), O3EUtf8(30, "Email"), O3EEnum(1, "Country", "Countries"), O3EUtf8(16, "Identification Number")], acc="ro"),
         625 : O3EComplexType(26, "ObjectDetails", [O3EInt32(4, "Latitude", scale=10000, signed=True), O3EInt32(4, "Longitude", scale=10000, signed=True), O3EInt16(2, "Altitude", scale=1, signed=True), O3EInt16(2, "OrientationHorizontally", scale=1, signed=True), O3EInt16(2, "OrientationVertically", scale=1, signed=True), O3EInt16(2, "HeatingLoadPerSquareMeterPerYear", scale=1), O3EInt16(2, "CentralHeatingCylinderSize", scale=10), O3EInt16(2, "DomesticHotWaterCylinderSize", scale=10), O3EInt16(2, "BufferCylinderSize", scale=10), O3EInt16(2, "InstallationRoomSize", scale=10), O3EInt16(2, "NitrogenOxide", scale=1)], acc="ro"),    # vizard\app\src\main\assets\one_click_configuration5.json
-        627 : O3EUtf8(40, "CentralHeatingOneCircuitName", acc="ro"),    # vizard\app\src\main\assets\one_click_configuration5.json
-        628 : O3EUtf8(40, "CentralHeatingTwoCircuitName", acc="ro"),
-        629 : O3EUtf8(40, "CentralHeatingThreeCircuitName", acc="ro"),
-        630 : O3EUtf8(40, "CentralHeatingFourCircuitName", acc="ro"),
-        631 : O3EUtf8(12, "CentralHeatingFiveCircuitName", acc="ro"),
-        632 : O3EUtf8(12, "CentralHeatingSixCircuitName", acc="ro"),
-        633 : O3EUtf8(12, "CentralHeatingSevenCircuitName", acc="ro"),
-        634 : O3EUtf8(12, "CentralHeatingEightCircuitName", acc="ro"),
+        627 : O3EUtf8(40, "CentralHeatingOneCircuitName", acc="rw"),    # vizard\app\src\main\assets\one_click_configuration5.json
+        628 : O3EUtf8(40, "CentralHeatingTwoCircuitName", acc="rw"),
+        629 : O3EUtf8(40, "CentralHeatingThreeCircuitName", acc="rw"),
+        630 : O3EUtf8(40, "CentralHeatingFourCircuitName", acc="rw"),
+        631 : O3EUtf8(40, "CentralHeatingFiveCircuitName", acc="rw"),
+        632 : O3EUtf8(40, "CentralHeatingSixCircuitName", acc="rw"),
+        633 : O3EUtf8(40, "CentralHeatingSevenCircuitName", acc="rw"),
+        634 : O3EUtf8(40, "CentralHeatingEightCircuitName", acc="rw"),
         645 : O3EByteVal(1, "GenericAnalogDigitalAccessoryOneModulFunction", acc="ro"),
         646 : O3EByteVal(1, "GenericAnalogDigitalAccessoryTwoModulFunction", acc="ro"),
         647 : O3EByteVal(1, "GenericAnalogDigitalAccessoryThreeModulFunction", acc="ro"),
@@ -264,16 +264,16 @@ dataIdentifiers = {
         786 : O3EList(57, "MixerFourCircuitTimeScheduleFriday", [O3EByteVal(1, "Count"), O3EComplexType(7, "Schedules", [O3EStime(2, "Start"), O3EStime(2, "Stop"), RawCodec(2, "Unknown"), O3EByteVal(1, "Mode")])], acc="rw"),
         787 : O3EList(57, "MixerFourCircuitTimeScheduleSaturday", [O3EByteVal(1, "Count"), O3EComplexType(7, "Schedules", [O3EStime(2, "Start"), O3EStime(2, "Stop"), RawCodec(2, "Unknown"), O3EByteVal(1, "Mode")])], acc="rw"),
         788 : O3EList(57, "MixerFourCircuitTimeScheduleSunday", [O3EByteVal(1, "Count"), O3EComplexType(7, "Schedules", [O3EStime(2, "Start"), O3EStime(2, "Stop"), RawCodec(2, "Unknown"), O3EByteVal(1, "Mode")])], acc="rw"),
-        873 : O3EComplexType(2, "LegionellaProtectionActivation", [O3EByteVal(1, "Mode"), O3EByteVal(1, "State")], acc="ro"),    # Mode: 0 / 1 Legionella Protection deactivated / activated  State: 0 / 1 Legionella Protection not running / running
+        873 : O3EComplexType(2, "LegionellaProtectionActivation", [O3EByteVal(1, "Mode"), O3EByteVal(1, "State")], acc="rw"),    # Mode: 0 / 1 Legionella Protection deactivated / activated  State: 0 / 1 Legionella Protection not running / running
         874 : O3EComplexType(3, "LegionellaProtectionTargetTemperatureSetpoint", [O3EInt16(2, "Setpoint"), RawCodec(1, "Unknown")], acc="rw"),
-        875 : O3EStime(2, "LegionellaProtectionStartTime", acc="ro"),
-        876 : O3EByteVal(1, "LegionellaProtectionWeekday", acc="ro"),
+        875 : O3EStime(2, "LegionellaProtectionStartTime", acc="rw"),
+        876 : O3EByteVal(1, "LegionellaProtectionWeekday", acc="rw"),
         877 : O3EStime(3, "LegionellaProtectionLastSuccessfulStartTime", acc="ro"),
         878 : O3EByteVal(1, "LegionellaProtectionLastSuccessfulWeekday", acc="ro"),
-        880 : O3EComplexType(4, "MixerOneCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="ro"),
-        881 : O3EComplexType(4, "MixerTwoCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="ro"),
-        882 : O3EComplexType(4, "MixerThreeCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="ro"),
-        883 : O3EComplexType(4, "MixerFourCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="ro"),
+        880 : O3EComplexType(4, "MixerOneCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="rw"),
+        881 : O3EComplexType(4, "MixerTwoCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="rw"),
+        882 : O3EComplexType(4, "MixerThreeCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="rw"),
+        883 : O3EComplexType(4, "MixerFourCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="rw"),
         884 : O3EComplexType(4, "MixerFiveCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="ro"),
         885 : O3EComplexType(4, "MixerSixCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="ro"),
         886 : O3EComplexType(4, "MixerSevenCircuitCentralHeatingCurve", [O3EInt8(1, "Gradient", scale=10), O3EInt8(1, "Level", scale=1.0, signed=True), O3EInt16(2, "BasePoint", signed=True)], acc="ro"),
@@ -342,7 +342,7 @@ dataIdentifiers = {
         1040 : O3EComplexType(6, "SupplyAirFan", [RawCodec(3, "Unknown1"), O3EInt16(2, "Actual", signed=True), RawCodec(1, "Unknown2")], acc="ro"),
         1041 : O3EComplexType(6, "ExhaustAirFan", [RawCodec(3, "Unknown1"), O3EInt16(2, "Actual", signed=True), RawCodec(1, "Unknown2")], acc="ro"),
         1042 : RawCodec(9, "PrimaryHeatExchangerTemperatureSensor", acc="ro"),
-        1043 : O3EComplexType(5, "AllengraSensor", [O3EInt16(2, "Actual", unit="l/h"), O3EInt16(2, "Temperature", unit="°C"), RawCodec(1, "Unknown")], desc="Flow rate and temperature in the primary circuit of the heat generator", info="[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)", acc="ro"),
+        1043 : O3EComplexType(5, "AllengraSensor", [O3EInt16(2, "Actual", unit="l/h"), O3EInt16(2, "Temperature", unit="°C"), RawCodec(1, "Unknown")], desc="Flow rate and temperature in the primary circuit of the heat generator. Returns 0 on some devices which provide the flow rate with DID 3737 on the outdoor unit instead", info="[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)", acc="ro"),    # Source: https://github.com/open3e/open3e/discussions/393#discussioncomment-19793092
         1044 : RawCodec(2, "SecondaryCentralHeatingPump", acc="ro"),
         1047 : RawCodec(11, "TimeSeriesRecordedFlowTemperatureSensor", acc="ro"),
         1084 : RawCodec(4, "FlowTemperatureMinimumMaximumLimit", acc="rw"),
@@ -412,7 +412,7 @@ dataIdentifiers = {
         1235 : RawCodec(68, "GatewayRemoteVisibleFiveSix", acc="ro"),
         1236 : RawCodec(68, "GatewayRemoteVisibleSevenEight", acc="ro"),
         1237 : RawCodec(68, "GatewayRemoteVisibleNineTen", acc="ro"),
-        1238 : RawCodec(31, "AvailableActorSensorComponents", acc="ro"),
+        1238 : O3EList(31, "AvailableActorSensorComponents", [O3EByteVal(1, "Count", desc="Number of entries listed"), O3EComplexType(2, "Components", [O3EByteVal(2, "Did", desc="Data point number of the actuator or sensor")])], desc="Actuators and sensors fitted to this device, listed by their data point numbers", acc="ro"),
         1239 : RawCodec(2, "ActorSensorTest", acc="ro"),
         1240 : O3EByteVal(1, "CentralHeatingPumpMode", acc="ro"),
         1241 : O3EByteVal(1, "MixerOneCircuitPumpMode", acc="ro"),
@@ -1327,7 +1327,7 @@ dataIdentifiers = {
         2623 : O3EComplexType(9, "SeasonalEnergyEfficiencyRatioCooling", [O3EInt8(1, "CurrentYear", scale=10), O3EInt32(4, "EnergyThermal", scale=10), O3EInt32(4, "EnergyElectric", scale=10)], acc="ro"),    #250-xH
         2624 : O3EComplexType(9, "SeasonalCoefficientOfPerformanceDomesticHotWater", [O3EInt8(1, "CurrentYear", scale=10), O3EInt32(4, "EnergyThermal", scale=10), O3EInt32(4, "EnergyElectric", scale=10)], acc="ro"),    #250-xH
         2625 : O3EComplexType(9, "SeasonalCoefficientOfPerformanceHeatingAndDomesticHotWater", [O3EInt8(1, "CurrentYear", scale=10), O3EInt32(4, "EnergyThermal", scale=10), O3EInt32(4, "EnergyElectric", scale=10)], acc="ro"),    #250-xH
-        2626 : O3EInt32(4, "MaximumPowerElectricalHeater", scale=1, acc="ro"),
+        2626 : O3EInt32(4, "MaximumPowerElectricalHeater", scale=1, unit="W", acc="ro"),    # Source: https://github.com/open3e/open3e/discussions/393#discussioncomment-19793092
         2627 : O3EInt16(2, "CompressorStartUpTimer", acc="ro"),
         2629 : O3EInt32(4, "DesiredThermalCapacity", scale=1, signed=True, acc="ro"),    # Unit: Watts
         2630 : O3EComplexType(4, "CompressorMinMaxSpeedHeating", [O3EInt16(2, "Min", scale=10, signed=True), O3EInt16(2, "Max", scale=10, signed=True)], acc="ro"),    #250SH Unit RpS
@@ -1390,7 +1390,7 @@ dataIdentifiers = {
         2805 : RawCodec(151, "InverterSelfTestResultThree", acc="ro"),
         2806 : O3EComplexType(2, "RefrigerationCircuitOperationMode", [O3EByteVal(1, "Mode"), O3EEnum(1, "State", "RefrigerationCircuitOperationModes")], desc="Actual operating mode of the refrigeration circuit", acc="ro"),
         2807 : RawCodec(9, "InverterHousingTemperature", acc="ro"),
-        2808 : RawCodec(9, "InverterInternalPowerModuleTemperature", acc="ro"),
+        2808 : O3EComplexType(9, "InverterInternalPowerModuleTemperature", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], acc="ro"),    # Source: https://github.com/open3e/open3e/discussions/393#discussioncomment-19793092
         2809 : RawCodec(1, "PumpMinSpeedConfiguration", acc="ro"),
         2810 : RawCodec(1, "CentralHeatingPumpFeedbackSignalHandlingMode", acc="ro"),
         2826 : RawCodec(40, "FuelCellNetworkSystemProtectionErrorHistory", acc="ro"),
@@ -1509,11 +1509,11 @@ dataIdentifiers = {
         3009 : RawCodec(4, "FanDuctHeaterOnTimer", acc="ro"),
         3013 : RawCodec(2, "MixerHybridThreeWayValvePositionPercent", acc="ro"),
         3014 : O3EComplexType(9, "OutdoorMiddleCoilTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EEnum(1, "SensorStatus", "SensorStates")], acc="ro"),
-        3015 : O3EComplexType(9, "HeatSinkTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EEnum(1, "SensorStatus", "SensorStates")], acc="ro"),
+        3015 : O3EComplexType(9, "HeatSinkTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], acc="ro"),
         3016 : O3EComplexType(9, "HeatingBufferTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], desc="Actual temperature of the heating buffer", acc="ro"),
-        3017 : O3EComplexType(9, "CoolingBufferTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EEnum(1, "SensorStatus", "SensorStates")], acc="ro"),
-        3018 : O3EComplexType(9, "HeatingCoolingBufferTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EEnum(1, "SensorStatus", "SensorStates")], acc="ro"),
-        3019 : O3EComplexType(9, "CompressorOutletTargetTemperature", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EInt16(2, "Average", signed=True), O3EEnum(1, "SensorStatus", "SensorStates")], acc="rw"),    # 250xH Unit °C
+        3017 : O3EComplexType(9, "CoolingBufferTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], acc="ro"),
+        3018 : O3EComplexType(9, "HeatingCoolingBufferTemperatureSensor", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], acc="ro"),
+        3019 : O3EComplexType(9, "CompressorOutletTargetTemperature", [O3EInt16(2, "Actual", signed=True, unit="°C"), O3EInt16(2, "Minimum", signed=True, unit="°C"), O3EInt16(2, "Maximum", signed=True, unit="°C"), O3EInt16(2, "Average", signed=True, unit="°C"), O3EEnum(1, "SensorStatus", "SensorStates")], acc="rw"),    # 250xH Unit °C
         3029 : O3EByteVal(1, "DomesticHotWaterEfficiencyMode", acc="rw"),    # 0 = Eco, 1 = N/A, 2 = Comfort
         3030 : RawCodec(2, "DomesticHotWaterEfficiencyModeAvailability", acc="ro"),
         3031 : RawCodec(2, "ExternalHeater", acc="ro"),
@@ -1559,7 +1559,7 @@ dataIdentifiers = {
         3115 : RawCodec(8, "DeviceDigitalOutputThreeValueStatistical", acc="ro"),
         3116 : RawCodec(8, "DeviceDigitalOutputFourValueStatistical", acc="ro"),
         3117 : RawCodec(8, "DeviceDigitalOutputFiveValueStatistical", acc="ro"),
-        3119 : RawCodec(8, "RefrigerantCircuitFourWayValveStatistical", acc="ro"),
+        3119 : O3EComplexType(8, "RefrigerantCircuitFourWayValveStatistical", [O3EInt32(4, "Count", scale=1), O3EInt32(4, "Duration", scale=1, unit="s")], acc="ro"),    # Source: https://github.com/open3e/open3e/discussions/393#discussioncomment-19793092
         3120 : RawCodec(8, "CompressorCrankCaseHeaterStatistical", acc="ro"),
         3129 : RawCodec(8, "FanDuctHeaterStatistical", acc="ro"),
         3134 : RawCodec(8, "DomesticHotWaterCirculationPumpStatistical", acc="rw"),
@@ -1591,6 +1591,7 @@ dataIdentifiers = {
         3366 : O3EComplexType(16, "ElectricalActivePowerStatusReport", [O3EInt32(4, "15MinPower", scale=1.0), O3EInt32(4, "15MinEnergy", scale=10), O3EInt32(4, "Unknown1", scale=1.0), O3EInt32(4, "Unknown2", scale=1.0)], acc="ro"),    # §14a EnWG Unit W,Wh; Source: https://github.com/open3e/open3e/wiki/070-%E2%80%90-List-of-divergent-codecs#miscellaneous
         3369 : O3EEnum(1, "ElectricalActivePowerConsumptionLimitationSettings", "FourteenAConfigurationModes", acc="ro"),    # new, found in viGuide APK (DOP_1ByteTextTableElectActivPowerConsuLimitSetti); selects how §14a EnWG grid-operator load limitation is implemented
         3370 : RawCodec(4, "ElectricalActivePowerConsumptionLimitationSettingsConfiguration", acc="ro"),    # new, found in viGuide APK (STR_4ByteStrucElectActivPowerConsuLimitSettiConfiMapper); byte 0 bits 0-4 = Yes/No support flags for the 5 modes of DID 3369 (WithoutFourteenA, Static, DigitalContacts, EEBUS, HEMS) in that order, bits 5-7 and bytes 1-3 reserved; no bitfield codec available yet in open3e
-        3384 : O3EComplexType(4, "ElectricalActivePowerConsumptionLimitationDefaultValue", [O3EInt16(2, "Default", scale=1), O3EInt16(2, "CurrentValue", scale=1)], acc="ro"),    #250xx Unit W; Source: https://github.com/open3e/open3e/wiki/070-%E2%80%90-List-of-divergent-codecs#miscellaneous
+        3384 : O3EComplexType(4, "ElectricalActivePowerConsumptionLimitationDefaultValue", [O3EInt16(2, "Default", scale=1, unit="W"), O3EInt16(2, "CurrentValue", scale=1, unit="W")], acc="ro"),    #250xx Unit W; Source: https://github.com/open3e/open3e/wiki/070-%E2%80%90-List-of-divergent-codecs#miscellaneous; Source: https://github.com/open3e/open3e/discussions/393#discussioncomment-19793092
+        3737 : O3EComplexType(3, "AllengraSensorOutdoorUnit", [O3EInt16(2, "Actual", scale=1, unit="l/h"), RawCodec(1, "Unknown")], desc="Flow rate in the heating water circuit, measured at the outdoor unit", acc="ro"),    # Source: https://github.com/open3e/open3e/discussions/393#discussioncomment-19793092
     }
 }
