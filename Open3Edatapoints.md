@@ -1,11 +1,12 @@
 # Open3E - List of data points
-- Version of general data points: 20261101
-- Version of variant data points: 20261022
+- Version of general data points: 20261128
+- Version of variant data points: 20261127
 
 ### Remarks
 * Information on write access to data points (column Access) is based on documents of Viessmann
   * ro => data point is read only
   * rw => data point is read and write. However, device my reject or ignore write access anyway
+* Length 0 (variable) => the device sends the data point with variable length, e.g. a text plus a terminating NUL. The length of the general data point is the upper limit
 
 ### Table of contents
 [Frequently used data points including subs](#frequently-used-data-points-including-subs)
@@ -22,8 +23,8 @@
 |**256**|[**BusIdentification**](## "Device infos")|*O3EComplexType*|36||ro||
 | |- BusAddress|O3EByteVal|1||||
 | |- [BusType](## "{0: OwnBus, 1: PlusBus, 2: CanInternal, 3: CanExternal, 4: InternalUart, 5: Zigbee, 6: CanRaw, 7: Unkown, 8: ModBus, 9: EEBUS, 10: PlusBusTwo, 11: ISquaredCBus, 12: HEMS_Bus, 13: TL_SolarLogBus, 14: ServiceBus, 15: PWM, 16: IP}")|O3EEnum|1||||
-| |- [DeviceProperty](## "{0: NOTHING, 1: BACKENDGATEWAY, 2: HMUMASTER, 3: HMUSLAVE, 4: MCUMASTER, 5: MCUSLAVE, 6: HMI, 7: BCU, 8: GASAIRRATIOSYSTEM, 9: ADIO, 10: DIO, 11: KNXGATEWAY, 12: BACNETGATEWAY, 13: MODBUSGATEWAY, 14: MBUS, 15: FRIWASTATION, 16: FUELCELL, 17: CSC, 18: PHOTOVOLTAIC, 19: PRODUCTIONGATEWAY, 20: DIAGNOSTICGATEWAY, 21: SDIO, 22: MTWOIO, 23: REMOTECONTROLLOCAL, 24: CLIMASENSOR, 25: TEMPERATURERADIATORVALVE, 26: UNDERFLOORHEATINGVALVE, 27: ENERGYMETER, 28: EMCUMASTER, 29: EMCUSLAVE, 30: BMCU, 31: HPMUMASTER, 32: HPMUSLAVE, 33: VCMU, 34: EHCU, 35: MZIO, 36: PBE, 37: HBMU, 38: OSME, 39: TWOSTEPPERMOTOR, 40: INVERTER, 41: SMARTROOMCONTROL, 42: VCUMASTER, 43: VCUSLAVE, 44: CANOPENIOMODULE, 45: FAN, 46: ELECTRICALPREHEATER, 47: ELECTRICALPOSTHEATER, 48: GENERICHEATPUMP, 49: HOMEENERGYMANAGEMENTSYSTEM, 50: EEBUSHUB, 51: HIO, 52: BCUSLAVE, 53: UNDERFLOORHEATINGBOX, 54: ZIGBEERANGEEXTENDER, 55: AIRQUALITYSENSOR, 56: WATERSOFTENER, 57: AIRPURIFIER, 58: CONNECTIONADAPTERSTEPPERMOTOR, 59: REFRIGERATIONFURNITURETYPE, 60: SOLARLOGGATEWAY, 61: SYSTEMCONTROLLEREMBEDDED, 62: WALLBOX, 63: APARTMENTTRANSFERSTATION, 64: DHWTS, 65: VENTILATIONUNIT}")|O3EEnum|1||||
-| |- [DeviceFunction](## "{0: NOTHING, 1: BACKENDGATEWAY, 2: HMUMASTER, 3: HMUSLAVE, 4: MCUMASTER, 5: MCUSLAVE, 6: HMI, 7: BCU, 8: GASAIRRATIOSYSTEM, 9: ADIO, 10: DIO, 11: KNXGATEWAY, 12: BACNETGATEWAY, 13: MODBUSGATEWAY, 14: MBUS, 15: FRIWASTATION, 16: FUELCELL, 17: CSC, 18: PHOTOVOLTAIC, 19: PRODUCTIONGATEWAY, 20: DIAGNOSTICGATEWAY, 21: SDIO, 22: MTWOIO, 23: REMOTECONTROLLOCAL, 24: CLIMASENSOR, 25: TEMPERATURERADIATORVALVE, 26: UNDERFLOORHEATINGVALVE, 27: ENERGYMETER, 28: EMCUMASTER, 29: EMCUSLAVE, 30: BMCU, 31: HPMUMASTER, 32: HPMUSLAVE, 33: VCMU, 34: EHCU, 35: MZIO, 36: PBE, 37: HBMU, 38: OSME, 39: TWOSTEPPERMOTOR, 40: INVERTER, 41: SMARTROOMCONTROL, 42: VCUMASTER, 43: VCUSLAVE, 44: CANOPENIOMODULE, 45: FAN, 46: ELECTRICALPREHEATER, 47: ELECTRICALPOSTHEATER, 48: GENERICHEATPUMP, 49: HOMEENERGYMANAGEMENTSYSTEM, 50: EEBUSHUB, 51: HIO, 52: BCUSLAVE, 53: UNDERFLOORHEATINGBOX, 54: ZIGBEERANGEEXTENDER, 55: AIRQUALITYSENSOR, 56: WATERSOFTENER, 57: AIRPURIFIER, 58: CONNECTIONADAPTERSTEPPERMOTOR, 59: REFRIGERATIONFURNITURETYPE, 60: SOLARLOGGATEWAY, 61: SYSTEMCONTROLLEREMBEDDED, 62: WALLBOX, 63: APARTMENTTRANSFERSTATION, 64: DHWTS, 65: VENTILATIONUNIT}")|O3EEnum|1||||
+| |- [DeviceProperty](## "{0: NOTHING, 1: BACKENDGATEWAY, 2: HMUMASTER, 3: HMUSLAVE, 4: MCUMASTER, 5: MCUSLAVE, 6: HMI, 7: BCU, 8: GASAIRRATIOSYSTEM, 9: ADIO, 10: DIO, 11: KNXGATEWAY, 12: BACNETGATEWAY, 13: MODBUSGATEWAY, 14: MBUS, 15: FRIWASTATION, 16: FUELCELL, 17: CSC, 18: PHOTOVOLTAIC, 19: PRODUCTIONGATEWAY, 20: DIAGNOSTICGATEWAY, 21: SDIO, 22: MTWOIO, 23: REMOTECONTROLLOCAL, 24: CLIMASENSOR, 25: TEMPERATURERADIATORVALVE, 26: UNDERFLOORHEATINGVALVE, 27: ENERGYMETER, 28: EMCUMASTER, 29: EMCUSLAVE, 30: BMCU, 31: HPMUMASTER, 32: HPMUSLAVE, 33: VCMU, 34: EHCU, 35: MZIO, 36: PBE, 37: HBMU, 38: OSME, 39: TWOSTEPPERMOTOR, 40: INVERTER, 41: SMARTROOMCONTROL, 42: VCUMASTER, 43: VCUSLAVE, 44: CANOPENIOMODULE, 45: FAN, 46: ELECTRICALPREHEATER, 47: ELECTRICALPOSTHEATER, 48: GENERICHEATPUMP, 49: HOMEENERGYMANAGEMENTSYSTEM, 50: EEBUSHUB, 51: HIO, 52: BCUSLAVE, 53: UNDERFLOORHEATINGBOX, 54: ZIGBEERANGEEXTENDER, 55: AIRQUALITYSENSOR, 56: WATERSOFTENER, 57: AIRPURIFIER, 58: CONNECTIONADAPTERSTEPPERMOTOR, 59: REFRIGERATIONFURNITURETYPE, 60: SOLARLOGGATEWAY, 61: SYSTEMCONTROLLEREMBEDDED, 62: WALLBOX, 63: APARTMENTTRANSFERSTATION, 64: DHWTS, 65: VENTILATIONUNIT, 66: DCIOU, 67: HIOU, 68: SCUMASTER, 71: OCU, 72: OPCU, 73: DCIOU, 74: HIOU}")|O3EEnum|1||||
+| |- [DeviceFunction](## "{0: NOTHING, 1: BACKENDGATEWAY, 2: HMUMASTER, 3: HMUSLAVE, 4: MCUMASTER, 5: MCUSLAVE, 6: HMI, 7: BCU, 8: GASAIRRATIOSYSTEM, 9: ADIO, 10: DIO, 11: KNXGATEWAY, 12: BACNETGATEWAY, 13: MODBUSGATEWAY, 14: MBUS, 15: FRIWASTATION, 16: FUELCELL, 17: CSC, 18: PHOTOVOLTAIC, 19: PRODUCTIONGATEWAY, 20: DIAGNOSTICGATEWAY, 21: SDIO, 22: MTWOIO, 23: REMOTECONTROLLOCAL, 24: CLIMASENSOR, 25: TEMPERATURERADIATORVALVE, 26: UNDERFLOORHEATINGVALVE, 27: ENERGYMETER, 28: EMCUMASTER, 29: EMCUSLAVE, 30: BMCU, 31: HPMUMASTER, 32: HPMUSLAVE, 33: VCMU, 34: EHCU, 35: MZIO, 36: PBE, 37: HBMU, 38: OSME, 39: TWOSTEPPERMOTOR, 40: INVERTER, 41: SMARTROOMCONTROL, 42: VCUMASTER, 43: VCUSLAVE, 44: CANOPENIOMODULE, 45: FAN, 46: ELECTRICALPREHEATER, 47: ELECTRICALPOSTHEATER, 48: GENERICHEATPUMP, 49: HOMEENERGYMANAGEMENTSYSTEM, 50: EEBUSHUB, 51: HIO, 52: BCUSLAVE, 53: UNDERFLOORHEATINGBOX, 54: ZIGBEERANGEEXTENDER, 55: AIRQUALITYSENSOR, 56: WATERSOFTENER, 57: AIRPURIFIER, 58: CONNECTIONADAPTERSTEPPERMOTOR, 59: REFRIGERATIONFURNITURETYPE, 60: SOLARLOGGATEWAY, 61: SYSTEMCONTROLLEREMBEDDED, 62: WALLBOX, 63: APARTMENTTRANSFERSTATION, 64: DHWTS, 65: VENTILATIONUNIT, 66: DCIOU, 67: HIOU, 68: SCUMASTER, 71: OCU, 72: OPCU, 73: DCIOU, 74: HIOU}")|O3EEnum|1||||
 | |- [SW-Version](## "??.???.YYcw.ver")|O3ESoftVers|8||||
 | |- HW-Version|O3ESoftVers|8||||
 | |- VIN|O3EUtf8|16||||
@@ -116,10 +117,10 @@
 | |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**318**|[**WaterPressureSensor**](## "Actual pressure heat generator circulation")|*O3EComplexType*|9||ro||
-| |- Actual|O3EInt16|2|hPa|||
-| |- Minimum|O3EInt16|2|hPa|||
-| |- Maximum|O3EInt16|2|hPa|||
-| |- Average|O3EInt16|2|hPa|||
+| |- Actual|O3EInt16|2|bar|||
+| |- Minimum|O3EInt16|2|bar|||
+| |- Maximum|O3EInt16|2|bar|||
+| |- Average|O3EInt16|2|bar|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**320**|[**PrimaryHeatExchangerLiquidTemperatureSensor**](## "Actual temperature primary heat exchanger inlet")|*O3EComplexType*|9||ro||
 | |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
@@ -134,10 +135,10 @@
 | |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**322**|[**CompressorInletPressureSensor**](## "Actual pressure compressor inlet")|*O3EComplexType*|9||ro||
-| |- Actual|O3EInt16|2|hPa|||
-| |- Minimum|O3EInt16|2|hPa|||
-| |- Maximum|O3EInt16|2|hPa|||
-| |- Average|O3EInt16|2|hPa|||
+| |- Actual|O3EInt16|2|bar|||
+| |- Minimum|O3EInt16|2|bar|||
+| |- Maximum|O3EInt16|2|bar|||
+| |- Average|O3EInt16|2|bar|||
 | |- Unknown|RawCodec|1||||
 |**324**|[**CompressorOutletTemperatureSensor**](## "Actual temperature compressor outlet")|*O3EComplexType*|9||ro||
 | |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
@@ -146,10 +147,10 @@
 | |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**325**|[**CompressorOutletPressureSensor**](## "Actual pressure compressor outlet")|*O3EComplexType*|9||ro||
-| |- Actual|O3EInt16|2|hPa|||
-| |- Minimum|O3EInt16|2|hPa|||
-| |- Maximum|O3EInt16|2|hPa|||
-| |- Average|O3EInt16|2|hPa|||
+| |- Actual|O3EInt16|2|bar|||
+| |- Minimum|O3EInt16|2|bar|||
+| |- Maximum|O3EInt16|2|bar|||
+| |- Average|O3EInt16|2|bar|||
 | |- Unknown|RawCodec|1||||
 |**355**|[**SecondaryHeatExchangerLiquidTemperatureSensor**](## "Actual temperature secondary heat exchanger outlet")|*O3EComplexType*|9||ro||
 | |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
@@ -160,7 +161,7 @@
 |**381**|[**CentralHeatingPump**](## "Status of the primary circuit pump")|*O3EComplexType*|4||ro|[Link](https://github.com/open3e/open3e/discussions/212)|
 | |- State|O3EByteVal|1||||
 | |- TargetValue|O3EInt8|1|%|||
-| |- Actual|O3EInt8|1||||
+| |- Actual|O3EInt8|1|%|||
 | |- Unknown|RawCodec|1||||
 |**389**|[**ElectronicExpansionValveOneCurrentPositionPercent**](## "Actual position expansion valve one (secondary heat exchanger outlet)")|O3EInt8|1|%|ro||
 |**391**|[**ElectronicExpansionValveTwoCurrentPositionPercent**](## "Actual position expansion valve two (evaporator outlet)")|O3EInt8|1|%|ro||
@@ -193,7 +194,7 @@
 | |- - HW-Version|O3ESoftVers|8||||
 | |- - VIN|O3EUtf8|16||||
 |**987**|[**MixerOneCircuitFlowTemperatureTargetSetpoint**](## "Temperature setpoint heating curcuit 1")|O3EInt16|2|[°C](## "°C or °F (system configuration)")|**rw**||
-|**1043**|[**AllengraSensor**](## "Flow rate and temperature in the primary circuit of the heat generator")|*O3EComplexType*|5||ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)|
+|**1043**|[**AllengraSensor**](## "Flow rate and temperature in the primary circuit of the heat generator. Returns 0 on some devices which provide the flow rate with DID 3737 on the outdoor unit instead")|*O3EComplexType*|5||ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)|
 | |- Actual|O3EInt16|2|l/h|||
 | |- Temperature|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- Unknown|RawCodec|1||||
@@ -773,7 +774,7 @@
 |**902**|[**MalfunctionIdentification**](## "Indicates whether faults are present")|O3EByteVal|1||ro||
 |**954**|[**BusTopologyMatrix**](## "Matrix of CAN bus topology")|*O3EList*|181||ro||
 |**987**|[**MixerOneCircuitFlowTemperatureTargetSetpoint**](## "Temperature setpoint heating curcuit 1")|O3EInt16|2|[°C](## "°C or °F (system configuration)")|**rw**||
-|**1043**|[**AllengraSensor**](## "Flow rate and temperature in the primary circuit of the heat generator")|*O3EComplexType*|5||ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)|
+|**1043**|[**AllengraSensor**](## "Flow rate and temperature in the primary circuit of the heat generator. Returns 0 on some devices which provide the flow rate with DID 3737 on the outdoor unit instead")|*O3EComplexType*|5||ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)|
 |**1190**|[**ThermalPower**](## "Actual thermal power output of the system")|*O3EComplexType*|4||ro||
 |**1294**|[**EnergyConsumptionCentralHeatingMonthMatrix**](## "Energy Consumption Central Heating Per Month")|*O3EComplexType*|124||ro||
 |**1311**|[**EnergyConsumptionDomesticHotWaterMonthMatrix**](## "Energy Consumption Domestic Hot Water Per Month")|*O3EComplexType*|124||ro||
@@ -835,8 +836,8 @@
 |**256**|[**BusIdentification**](## "Device infos")|*O3EComplexType*|36||ro||
 | |- BusAddress|O3EByteVal|1||||
 | |- [BusType](## "{0: OwnBus, 1: PlusBus, 2: CanInternal, 3: CanExternal, 4: InternalUart, 5: Zigbee, 6: CanRaw, 7: Unkown, 8: ModBus, 9: EEBUS, 10: PlusBusTwo, 11: ISquaredCBus, 12: HEMS_Bus, 13: TL_SolarLogBus, 14: ServiceBus, 15: PWM, 16: IP}")|O3EEnum|1||||
-| |- [DeviceProperty](## "{0: NOTHING, 1: BACKENDGATEWAY, 2: HMUMASTER, 3: HMUSLAVE, 4: MCUMASTER, 5: MCUSLAVE, 6: HMI, 7: BCU, 8: GASAIRRATIOSYSTEM, 9: ADIO, 10: DIO, 11: KNXGATEWAY, 12: BACNETGATEWAY, 13: MODBUSGATEWAY, 14: MBUS, 15: FRIWASTATION, 16: FUELCELL, 17: CSC, 18: PHOTOVOLTAIC, 19: PRODUCTIONGATEWAY, 20: DIAGNOSTICGATEWAY, 21: SDIO, 22: MTWOIO, 23: REMOTECONTROLLOCAL, 24: CLIMASENSOR, 25: TEMPERATURERADIATORVALVE, 26: UNDERFLOORHEATINGVALVE, 27: ENERGYMETER, 28: EMCUMASTER, 29: EMCUSLAVE, 30: BMCU, 31: HPMUMASTER, 32: HPMUSLAVE, 33: VCMU, 34: EHCU, 35: MZIO, 36: PBE, 37: HBMU, 38: OSME, 39: TWOSTEPPERMOTOR, 40: INVERTER, 41: SMARTROOMCONTROL, 42: VCUMASTER, 43: VCUSLAVE, 44: CANOPENIOMODULE, 45: FAN, 46: ELECTRICALPREHEATER, 47: ELECTRICALPOSTHEATER, 48: GENERICHEATPUMP, 49: HOMEENERGYMANAGEMENTSYSTEM, 50: EEBUSHUB, 51: HIO, 52: BCUSLAVE, 53: UNDERFLOORHEATINGBOX, 54: ZIGBEERANGEEXTENDER, 55: AIRQUALITYSENSOR, 56: WATERSOFTENER, 57: AIRPURIFIER, 58: CONNECTIONADAPTERSTEPPERMOTOR, 59: REFRIGERATIONFURNITURETYPE, 60: SOLARLOGGATEWAY, 61: SYSTEMCONTROLLEREMBEDDED, 62: WALLBOX, 63: APARTMENTTRANSFERSTATION, 64: DHWTS, 65: VENTILATIONUNIT}")|O3EEnum|1||||
-| |- [DeviceFunction](## "{0: NOTHING, 1: BACKENDGATEWAY, 2: HMUMASTER, 3: HMUSLAVE, 4: MCUMASTER, 5: MCUSLAVE, 6: HMI, 7: BCU, 8: GASAIRRATIOSYSTEM, 9: ADIO, 10: DIO, 11: KNXGATEWAY, 12: BACNETGATEWAY, 13: MODBUSGATEWAY, 14: MBUS, 15: FRIWASTATION, 16: FUELCELL, 17: CSC, 18: PHOTOVOLTAIC, 19: PRODUCTIONGATEWAY, 20: DIAGNOSTICGATEWAY, 21: SDIO, 22: MTWOIO, 23: REMOTECONTROLLOCAL, 24: CLIMASENSOR, 25: TEMPERATURERADIATORVALVE, 26: UNDERFLOORHEATINGVALVE, 27: ENERGYMETER, 28: EMCUMASTER, 29: EMCUSLAVE, 30: BMCU, 31: HPMUMASTER, 32: HPMUSLAVE, 33: VCMU, 34: EHCU, 35: MZIO, 36: PBE, 37: HBMU, 38: OSME, 39: TWOSTEPPERMOTOR, 40: INVERTER, 41: SMARTROOMCONTROL, 42: VCUMASTER, 43: VCUSLAVE, 44: CANOPENIOMODULE, 45: FAN, 46: ELECTRICALPREHEATER, 47: ELECTRICALPOSTHEATER, 48: GENERICHEATPUMP, 49: HOMEENERGYMANAGEMENTSYSTEM, 50: EEBUSHUB, 51: HIO, 52: BCUSLAVE, 53: UNDERFLOORHEATINGBOX, 54: ZIGBEERANGEEXTENDER, 55: AIRQUALITYSENSOR, 56: WATERSOFTENER, 57: AIRPURIFIER, 58: CONNECTIONADAPTERSTEPPERMOTOR, 59: REFRIGERATIONFURNITURETYPE, 60: SOLARLOGGATEWAY, 61: SYSTEMCONTROLLEREMBEDDED, 62: WALLBOX, 63: APARTMENTTRANSFERSTATION, 64: DHWTS, 65: VENTILATIONUNIT}")|O3EEnum|1||||
+| |- [DeviceProperty](## "{0: NOTHING, 1: BACKENDGATEWAY, 2: HMUMASTER, 3: HMUSLAVE, 4: MCUMASTER, 5: MCUSLAVE, 6: HMI, 7: BCU, 8: GASAIRRATIOSYSTEM, 9: ADIO, 10: DIO, 11: KNXGATEWAY, 12: BACNETGATEWAY, 13: MODBUSGATEWAY, 14: MBUS, 15: FRIWASTATION, 16: FUELCELL, 17: CSC, 18: PHOTOVOLTAIC, 19: PRODUCTIONGATEWAY, 20: DIAGNOSTICGATEWAY, 21: SDIO, 22: MTWOIO, 23: REMOTECONTROLLOCAL, 24: CLIMASENSOR, 25: TEMPERATURERADIATORVALVE, 26: UNDERFLOORHEATINGVALVE, 27: ENERGYMETER, 28: EMCUMASTER, 29: EMCUSLAVE, 30: BMCU, 31: HPMUMASTER, 32: HPMUSLAVE, 33: VCMU, 34: EHCU, 35: MZIO, 36: PBE, 37: HBMU, 38: OSME, 39: TWOSTEPPERMOTOR, 40: INVERTER, 41: SMARTROOMCONTROL, 42: VCUMASTER, 43: VCUSLAVE, 44: CANOPENIOMODULE, 45: FAN, 46: ELECTRICALPREHEATER, 47: ELECTRICALPOSTHEATER, 48: GENERICHEATPUMP, 49: HOMEENERGYMANAGEMENTSYSTEM, 50: EEBUSHUB, 51: HIO, 52: BCUSLAVE, 53: UNDERFLOORHEATINGBOX, 54: ZIGBEERANGEEXTENDER, 55: AIRQUALITYSENSOR, 56: WATERSOFTENER, 57: AIRPURIFIER, 58: CONNECTIONADAPTERSTEPPERMOTOR, 59: REFRIGERATIONFURNITURETYPE, 60: SOLARLOGGATEWAY, 61: SYSTEMCONTROLLEREMBEDDED, 62: WALLBOX, 63: APARTMENTTRANSFERSTATION, 64: DHWTS, 65: VENTILATIONUNIT, 66: DCIOU, 67: HIOU, 68: SCUMASTER, 71: OCU, 72: OPCU, 73: DCIOU, 74: HIOU}")|O3EEnum|1||||
+| |- [DeviceFunction](## "{0: NOTHING, 1: BACKENDGATEWAY, 2: HMUMASTER, 3: HMUSLAVE, 4: MCUMASTER, 5: MCUSLAVE, 6: HMI, 7: BCU, 8: GASAIRRATIOSYSTEM, 9: ADIO, 10: DIO, 11: KNXGATEWAY, 12: BACNETGATEWAY, 13: MODBUSGATEWAY, 14: MBUS, 15: FRIWASTATION, 16: FUELCELL, 17: CSC, 18: PHOTOVOLTAIC, 19: PRODUCTIONGATEWAY, 20: DIAGNOSTICGATEWAY, 21: SDIO, 22: MTWOIO, 23: REMOTECONTROLLOCAL, 24: CLIMASENSOR, 25: TEMPERATURERADIATORVALVE, 26: UNDERFLOORHEATINGVALVE, 27: ENERGYMETER, 28: EMCUMASTER, 29: EMCUSLAVE, 30: BMCU, 31: HPMUMASTER, 32: HPMUSLAVE, 33: VCMU, 34: EHCU, 35: MZIO, 36: PBE, 37: HBMU, 38: OSME, 39: TWOSTEPPERMOTOR, 40: INVERTER, 41: SMARTROOMCONTROL, 42: VCUMASTER, 43: VCUSLAVE, 44: CANOPENIOMODULE, 45: FAN, 46: ELECTRICALPREHEATER, 47: ELECTRICALPOSTHEATER, 48: GENERICHEATPUMP, 49: HOMEENERGYMANAGEMENTSYSTEM, 50: EEBUSHUB, 51: HIO, 52: BCUSLAVE, 53: UNDERFLOORHEATINGBOX, 54: ZIGBEERANGEEXTENDER, 55: AIRQUALITYSENSOR, 56: WATERSOFTENER, 57: AIRPURIFIER, 58: CONNECTIONADAPTERSTEPPERMOTOR, 59: REFRIGERATIONFURNITURETYPE, 60: SOLARLOGGATEWAY, 61: SYSTEMCONTROLLEREMBEDDED, 62: WALLBOX, 63: APARTMENTTRANSFERSTATION, 64: DHWTS, 65: VENTILATIONUNIT, 66: DCIOU, 67: HIOU, 68: SCUMASTER, 71: OCU, 72: OPCU, 73: DCIOU, 74: HIOU}")|O3EEnum|1||||
 | |- [SW-Version](## "??.???.YYcw.ver")|O3ESoftVers|8||||
 | |- HW-Version|O3ESoftVers|8||||
 | |- VIN|O3EUtf8|16||||
@@ -1014,10 +1015,10 @@
 | |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**318**|[**WaterPressureSensor**](## "Actual pressure heat generator circulation")|*O3EComplexType*|9||ro||
-| |- Actual|O3EInt16|2|hPa|||
-| |- Minimum|O3EInt16|2|hPa|||
-| |- Maximum|O3EInt16|2|hPa|||
-| |- Average|O3EInt16|2|hPa|||
+| |- Actual|O3EInt16|2|bar|||
+| |- Minimum|O3EInt16|2|bar|||
+| |- Maximum|O3EInt16|2|bar|||
+| |- Average|O3EInt16|2|bar|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**320**|[**PrimaryHeatExchangerLiquidTemperatureSensor**](## "Actual temperature primary heat exchanger inlet")|*O3EComplexType*|9||ro||
 | |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
@@ -1032,10 +1033,10 @@
 | |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**322**|[**CompressorInletPressureSensor**](## "Actual pressure compressor inlet")|*O3EComplexType*|9||ro||
-| |- Actual|O3EInt16|2|hPa|||
-| |- Minimum|O3EInt16|2|hPa|||
-| |- Maximum|O3EInt16|2|hPa|||
-| |- Average|O3EInt16|2|hPa|||
+| |- Actual|O3EInt16|2|bar|||
+| |- Minimum|O3EInt16|2|bar|||
+| |- Maximum|O3EInt16|2|bar|||
+| |- Average|O3EInt16|2|bar|||
 | |- Unknown|RawCodec|1||||
 |**324**|[**CompressorOutletTemperatureSensor**](## "Actual temperature compressor outlet")|*O3EComplexType*|9||ro||
 | |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
@@ -1044,10 +1045,10 @@
 | |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**325**|[**CompressorOutletPressureSensor**](## "Actual pressure compressor outlet")|*O3EComplexType*|9||ro||
-| |- Actual|O3EInt16|2|hPa|||
-| |- Minimum|O3EInt16|2|hPa|||
-| |- Maximum|O3EInt16|2|hPa|||
-| |- Average|O3EInt16|2|hPa|||
+| |- Actual|O3EInt16|2|bar|||
+| |- Minimum|O3EInt16|2|bar|||
+| |- Maximum|O3EInt16|2|bar|||
+| |- Average|O3EInt16|2|bar|||
 | |- Unknown|RawCodec|1||||
 |**327**|**OutdoorAirTemperatureSensor**|*O3EComplexType*|9||ro||
 | |- Actual|O3EInt16|2||||
@@ -1148,7 +1149,7 @@
 |**381**|[**CentralHeatingPump**](## "Status of the primary circuit pump")|*O3EComplexType*|4||ro|[Link](https://github.com/open3e/open3e/discussions/212)|
 | |- State|O3EByteVal|1||||
 | |- TargetValue|O3EInt8|1|%|||
-| |- Actual|O3EInt8|1||||
+| |- Actual|O3EInt8|1|%|||
 | |- Unknown|RawCodec|1||||
 |**382**|**UnitsAndFormats**|*O3EComplexType*|5||ro||
 | |- [Units](## "{0: Metric, 1: Imperial}")|O3EEnum|1||||
@@ -1577,18 +1578,22 @@
 | |- BufferCylinderSize|O3EInt16|2||||
 | |- InstallationRoomSize|O3EInt16|2||||
 | |- NitrogenOxide|O3EInt16|2||||
-|**627**|**CentralHeatingOneCircuitName**|O3EUtf8|40||ro||
-|**627**|**CentralHeatingOneCircuitName**|O3EUtf8|12||ro||
-|**628**|**CentralHeatingTwoCircuitName**|O3EUtf8|40||ro||
-|**628**|**CentralHeatingTwoCircuitName**|O3EUtf8|12||ro||
-|**629**|**CentralHeatingThreeCircuitName**|O3EUtf8|40||ro||
-|**629**|**CentralHeatingThreeCircuitName**|O3EUtf8|12||ro||
-|**630**|**CentralHeatingFourCircuitName**|O3EUtf8|40||ro||
-|**630**|**CentralHeatingFourCircuitName**|O3EUtf8|12||ro||
-|**631**|**CentralHeatingFiveCircuitName**|O3EUtf8|12||ro||
-|**632**|**CentralHeatingSixCircuitName**|O3EUtf8|12||ro||
-|**633**|**CentralHeatingSevenCircuitName**|O3EUtf8|12||ro||
-|**634**|**CentralHeatingEightCircuitName**|O3EUtf8|12||ro||
+|**627**|**CentralHeatingOneCircuitName**|O3EUtf8|40||**rw**||
+|**627**|**CentralHeatingOneCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**628**|**CentralHeatingTwoCircuitName**|O3EUtf8|40||**rw**||
+|**628**|**CentralHeatingTwoCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**629**|**CentralHeatingThreeCircuitName**|O3EUtf8|40||**rw**||
+|**629**|**CentralHeatingThreeCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**630**|**CentralHeatingFourCircuitName**|O3EUtf8|40||**rw**||
+|**630**|**CentralHeatingFourCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**631**|**CentralHeatingFiveCircuitName**|O3EUtf8|40||**rw**||
+|**631**|**CentralHeatingFiveCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**632**|**CentralHeatingSixCircuitName**|O3EUtf8|40||**rw**||
+|**632**|**CentralHeatingSixCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**633**|**CentralHeatingSevenCircuitName**|O3EUtf8|40||**rw**||
+|**633**|**CentralHeatingSevenCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**634**|**CentralHeatingEightCircuitName**|O3EUtf8|40||**rw**||
+|**634**|**CentralHeatingEightCircuitName**|O3EUtf8|0 (variable)||**rw**||
 |**645**|**GenericAnalogDigitalAccessoryOneModulFunction**|O3EByteVal|1||ro||
 |**646**|**GenericAnalogDigitalAccessoryTwoModulFunction**|O3EByteVal|1||ro||
 |**647**|**GenericAnalogDigitalAccessoryThreeModulFunction**|O3EByteVal|1||ro||
@@ -1894,7 +1899,7 @@
 | |- - Stop|O3EStime|2||||
 | |- - Unknown|RawCodec|2||||
 | |- - Mode|O3EByteVal|1||||
-|**873**|**LegionellaProtectionActivation**|*O3EComplexType*|2||ro||
+|**873**|**LegionellaProtectionActivation**|*O3EComplexType*|2||**rw**||
 | |- Mode|O3EByteVal|1||||
 | |- State|O3EByteVal|1||||
 |**874**|**LegionellaProtectionTargetTemperatureSetpoint**|*O3EComplexType*|3||**rw**||
@@ -1902,23 +1907,23 @@
 | |- Unknown|RawCodec|1||||
 |**874**|**LegionellaProtectionTargetTemperatureSetpoint**|*O3EComplexType*|2||**rw**||
 | |- Setpoint|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
-|**875**|**LegionellaProtectionStartTime**|O3EStime|2||ro||
-|**876**|**LegionellaProtectionWeekday**|O3EByteVal|1||ro||
+|**875**|**LegionellaProtectionStartTime**|O3EStime|2||**rw**||
+|**876**|**LegionellaProtectionWeekday**|O3EByteVal|1||**rw**||
 |**877**|**LegionellaProtectionLastSuccessfulStartTime**|O3EStime|3||ro||
 |**878**|**LegionellaProtectionLastSuccessfulWeekday**|O3EByteVal|1||ro||
-|**880**|**MixerOneCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
+|**880**|**MixerOneCircuitCentralHeatingCurve**|*O3EComplexType*|4||**rw**||
 | |- Gradient|O3EInt8|1||||
 | |- Level|O3EInt8|1||||
 | |- BasePoint|O3EInt16|2||||
-|**881**|**MixerTwoCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
+|**881**|**MixerTwoCircuitCentralHeatingCurve**|*O3EComplexType*|4||**rw**||
 | |- Gradient|O3EInt8|1||||
 | |- Level|O3EInt8|1||||
 | |- BasePoint|O3EInt16|2||||
-|**882**|**MixerThreeCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
+|**882**|**MixerThreeCircuitCentralHeatingCurve**|*O3EComplexType*|4||**rw**||
 | |- Gradient|O3EInt8|1||||
 | |- Level|O3EInt8|1||||
 | |- BasePoint|O3EInt16|2||||
-|**883**|**MixerFourCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
+|**883**|**MixerFourCircuitCentralHeatingCurve**|*O3EComplexType*|4||**rw**||
 | |- Gradient|O3EInt8|1||||
 | |- Level|O3EInt8|1||||
 | |- BasePoint|O3EInt16|2||||
@@ -2146,7 +2151,7 @@
 | |- Actual|O3EInt16|2||||
 | |- Unknown2|RawCodec|1||||
 |**1042**|**PrimaryHeatExchangerTemperatureSensor**|RawCodec|9||ro||
-|**1043**|[**AllengraSensor**](## "Flow rate and temperature in the primary circuit of the heat generator")|*O3EComplexType*|5||ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)|
+|**1043**|[**AllengraSensor**](## "Flow rate and temperature in the primary circuit of the heat generator. Returns 0 on some devices which provide the flow rate with DID 3737 on the outdoor unit instead")|*O3EComplexType*|5||ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)|
 | |- Actual|O3EInt16|2|l/h|||
 | |- Temperature|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- Unknown|RawCodec|1||||
@@ -2295,7 +2300,10 @@
 |**1235**|**GatewayRemoteVisibleFiveSix**|RawCodec|68||ro||
 |**1236**|**GatewayRemoteVisibleSevenEight**|RawCodec|68||ro||
 |**1237**|**GatewayRemoteVisibleNineTen**|RawCodec|68||ro||
-|**1238**|**AvailableActorSensorComponents**|RawCodec|31||ro||
+|**1238**|[**AvailableActorSensorComponents**](## "Actuators and sensors fitted to this device, listed by their data point numbers")|*O3EList*|31||ro||
+| |- [Count](## "Number of entries listed")|O3EByteVal|1||||
+| |- Components|*O3EComplexType*|2||||
+| |- - [Did](## "Data point number of the actuator or sensor")|O3EByteVal|2||||
 |**1239**|**ActorSensorTest**|RawCodec|2||ro||
 |**1240**|**CentralHeatingPumpMode**|O3EByteVal|1||ro||
 |**1241**|**MixerOneCircuitPumpMode**|O3EByteVal|1||ro||
@@ -12703,7 +12711,7 @@
 | |- CurrentYear|O3EInt8|1||||
 | |- EnergyThermal|O3EInt32|4||||
 | |- EnergyElectric|O3EInt32|4||||
-|**2626**|**MaximumPowerElectricalHeater**|O3EInt32|4||ro||
+|**2626**|**MaximumPowerElectricalHeater**|O3EInt32|4|W|ro||
 |**2627**|**CompressorStartUpTimer**|O3EInt16|2||ro||
 |**2629**|**DesiredThermalCapacity**|O3EInt32|4||ro||
 |**2630**|**CompressorMinMaxSpeedHeating**|*O3EComplexType*|4||ro||
@@ -12983,7 +12991,12 @@
 | |- Mode|O3EByteVal|1||||
 | |- [State](## "{0: Off, 1: ShutDown, 2: Heating, 3: Cooling, 4: Manual, 5: De-icing, 6: Grid-lock}")|O3EEnum|1||||
 |**2807**|**InverterHousingTemperature**|RawCodec|9||ro||
-|**2808**|**InverterInternalPowerModuleTemperature**|RawCodec|9||ro||
+|**2808**|**InverterInternalPowerModuleTemperature**|*O3EComplexType*|9||ro||
+| |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Minimum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Maximum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**2809**|**PumpMinSpeedConfiguration**|RawCodec|1||ro||
 |**2810**|**CentralHeatingPumpFeedbackSignalHandlingMode**|RawCodec|1||ro||
 |**2826**|**FuelCellNetworkSystemProtectionErrorHistory**|RawCodec|40||ro||
@@ -13128,10 +13141,10 @@
 | |- Average|O3EInt16|2||||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**3015**|**HeatSinkTemperatureSensor**|*O3EComplexType*|9||ro||
-| |- Actual|O3EInt16|2||||
-| |- Minimum|O3EInt16|2||||
-| |- Maximum|O3EInt16|2||||
-| |- Average|O3EInt16|2||||
+| |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Minimum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Maximum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**3016**|[**HeatingBufferTemperatureSensor**](## "Actual temperature of the heating buffer")|*O3EComplexType*|9||ro||
 | |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
@@ -13140,22 +13153,22 @@
 | |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**3017**|**CoolingBufferTemperatureSensor**|*O3EComplexType*|9||ro||
-| |- Actual|O3EInt16|2||||
-| |- Minimum|O3EInt16|2||||
-| |- Maximum|O3EInt16|2||||
-| |- Average|O3EInt16|2||||
+| |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Minimum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Maximum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**3018**|**HeatingCoolingBufferTemperatureSensor**|*O3EComplexType*|9||ro||
-| |- Actual|O3EInt16|2||||
-| |- Minimum|O3EInt16|2||||
-| |- Maximum|O3EInt16|2||||
-| |- Average|O3EInt16|2||||
+| |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Minimum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Maximum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**3019**|**CompressorOutletTargetTemperature**|*O3EComplexType*|9||**rw**||
-| |- Actual|O3EInt16|2||||
-| |- Minimum|O3EInt16|2||||
-| |- Maximum|O3EInt16|2||||
-| |- Average|O3EInt16|2||||
+| |- Actual|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Minimum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Maximum|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
+| |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1||||
 |**3029**|**DomesticHotWaterEfficiencyMode**|O3EByteVal|1||**rw**||
 |**3030**|**DomesticHotWaterEfficiencyModeAvailability**|RawCodec|2||ro||
@@ -13216,7 +13229,9 @@
 |**3115**|**DeviceDigitalOutputThreeValueStatistical**|RawCodec|8||ro||
 |**3116**|**DeviceDigitalOutputFourValueStatistical**|RawCodec|8||ro||
 |**3117**|**DeviceDigitalOutputFiveValueStatistical**|RawCodec|8||ro||
-|**3119**|**RefrigerantCircuitFourWayValveStatistical**|RawCodec|8||ro||
+|**3119**|**RefrigerantCircuitFourWayValveStatistical**|*O3EComplexType*|8||ro||
+| |- Count|O3EInt32|4||||
+| |- Duration|O3EInt32|4|s|||
 |**3120**|**CompressorCrankCaseHeaterStatistical**|RawCodec|8||ro||
 |**3129**|**FanDuctHeaterStatistical**|RawCodec|8||ro||
 |**3134**|**DomesticHotWaterCirculationPumpStatistical**|RawCodec|8||**rw**||
@@ -13373,8 +13388,11 @@
 |**3369**|[**ElectricalActivePowerConsumptionLimitationSettings**](## "{0: Without \u00a714a EnWG, 1: \u00a714a EnWG Static, 2: \u00a714a EnWG Digital Contacts, 3: \u00a714a EnWG EEBUS, 4: \u00a714a EnWG HEMS}")|O3EEnum|1||ro||
 |**3370**|**ElectricalActivePowerConsumptionLimitationSettingsConfiguration**|RawCodec|4||ro||
 |**3384**|**ElectricalActivePowerConsumptionLimitationDefaultValue**|*O3EComplexType*|4||ro||
-| |- Default|O3EInt16|2||||
-| |- CurrentValue|O3EInt16|2||||
+| |- Default|O3EInt16|2|W|||
+| |- CurrentValue|O3EInt16|2|W|||
+|**3737**|[**AllengraSensorOutdoorUnit**](## "Flow rate in the heating water circuit, measured at the outdoor unit")|*O3EComplexType*|3||ro||
+| |- Actual|O3EInt16|2|l/h|||
+| |- Unknown|RawCodec|1||||
 ## All presently known data points in compact format
 
 [Back to table of contents](#table-of-contents)
@@ -13560,18 +13578,22 @@
 |**623**|**ServiceEngineer**|*O3EComplexType*|181||ro||
 |**624**|**TechnicalSupport**|*O3EComplexType*|181||ro||
 |**625**|**ObjectDetails**|*O3EComplexType*|26||ro||
-|**627**|**CentralHeatingOneCircuitName**|O3EUtf8|40||ro||
-|**627**|**CentralHeatingOneCircuitName**|O3EUtf8|12||ro||
-|**628**|**CentralHeatingTwoCircuitName**|O3EUtf8|40||ro||
-|**628**|**CentralHeatingTwoCircuitName**|O3EUtf8|12||ro||
-|**629**|**CentralHeatingThreeCircuitName**|O3EUtf8|40||ro||
-|**629**|**CentralHeatingThreeCircuitName**|O3EUtf8|12||ro||
-|**630**|**CentralHeatingFourCircuitName**|O3EUtf8|40||ro||
-|**630**|**CentralHeatingFourCircuitName**|O3EUtf8|12||ro||
-|**631**|**CentralHeatingFiveCircuitName**|O3EUtf8|12||ro||
-|**632**|**CentralHeatingSixCircuitName**|O3EUtf8|12||ro||
-|**633**|**CentralHeatingSevenCircuitName**|O3EUtf8|12||ro||
-|**634**|**CentralHeatingEightCircuitName**|O3EUtf8|12||ro||
+|**627**|**CentralHeatingOneCircuitName**|O3EUtf8|40||**rw**||
+|**627**|**CentralHeatingOneCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**628**|**CentralHeatingTwoCircuitName**|O3EUtf8|40||**rw**||
+|**628**|**CentralHeatingTwoCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**629**|**CentralHeatingThreeCircuitName**|O3EUtf8|40||**rw**||
+|**629**|**CentralHeatingThreeCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**630**|**CentralHeatingFourCircuitName**|O3EUtf8|40||**rw**||
+|**630**|**CentralHeatingFourCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**631**|**CentralHeatingFiveCircuitName**|O3EUtf8|40||**rw**||
+|**631**|**CentralHeatingFiveCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**632**|**CentralHeatingSixCircuitName**|O3EUtf8|40||**rw**||
+|**632**|**CentralHeatingSixCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**633**|**CentralHeatingSevenCircuitName**|O3EUtf8|40||**rw**||
+|**633**|**CentralHeatingSevenCircuitName**|O3EUtf8|0 (variable)||**rw**||
+|**634**|**CentralHeatingEightCircuitName**|O3EUtf8|40||**rw**||
+|**634**|**CentralHeatingEightCircuitName**|O3EUtf8|0 (variable)||**rw**||
 |**645**|**GenericAnalogDigitalAccessoryOneModulFunction**|O3EByteVal|1||ro||
 |**646**|**GenericAnalogDigitalAccessoryTwoModulFunction**|O3EByteVal|1||ro||
 |**647**|**GenericAnalogDigitalAccessoryThreeModulFunction**|O3EByteVal|1||ro||
@@ -13625,17 +13647,17 @@
 |**786**|**MixerFourCircuitTimeScheduleFriday**|*O3EList*|57||**rw**||
 |**787**|**MixerFourCircuitTimeScheduleSaturday**|*O3EList*|57||**rw**||
 |**788**|**MixerFourCircuitTimeScheduleSunday**|*O3EList*|57||**rw**||
-|**873**|**LegionellaProtectionActivation**|*O3EComplexType*|2||ro||
+|**873**|**LegionellaProtectionActivation**|*O3EComplexType*|2||**rw**||
 |**874**|**LegionellaProtectionTargetTemperatureSetpoint**|*O3EComplexType*|3||**rw**||
 |**874**|**LegionellaProtectionTargetTemperatureSetpoint**|*O3EComplexType*|2||**rw**||
-|**875**|**LegionellaProtectionStartTime**|O3EStime|2||ro||
-|**876**|**LegionellaProtectionWeekday**|O3EByteVal|1||ro||
+|**875**|**LegionellaProtectionStartTime**|O3EStime|2||**rw**||
+|**876**|**LegionellaProtectionWeekday**|O3EByteVal|1||**rw**||
 |**877**|**LegionellaProtectionLastSuccessfulStartTime**|O3EStime|3||ro||
 |**878**|**LegionellaProtectionLastSuccessfulWeekday**|O3EByteVal|1||ro||
-|**880**|**MixerOneCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
-|**881**|**MixerTwoCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
-|**882**|**MixerThreeCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
-|**883**|**MixerFourCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
+|**880**|**MixerOneCircuitCentralHeatingCurve**|*O3EComplexType*|4||**rw**||
+|**881**|**MixerTwoCircuitCentralHeatingCurve**|*O3EComplexType*|4||**rw**||
+|**882**|**MixerThreeCircuitCentralHeatingCurve**|*O3EComplexType*|4||**rw**||
+|**883**|**MixerFourCircuitCentralHeatingCurve**|*O3EComplexType*|4||**rw**||
 |**884**|**MixerFiveCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
 |**885**|**MixerSixCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
 |**886**|**MixerSevenCircuitCentralHeatingCurve**|*O3EComplexType*|4||ro||
@@ -13716,7 +13738,7 @@
 |**1040**|**SupplyAirFan**|*O3EComplexType*|6||ro||
 |**1041**|**ExhaustAirFan**|*O3EComplexType*|6||ro||
 |**1042**|**PrimaryHeatExchangerTemperatureSensor**|RawCodec|9||ro||
-|**1043**|[**AllengraSensor**](## "Flow rate and temperature in the primary circuit of the heat generator")|*O3EComplexType*|5||ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)|
+|**1043**|[**AllengraSensor**](## "Flow rate and temperature in the primary circuit of the heat generator. Returns 0 on some devices which provide the flow rate with DID 3737 on the outdoor unit instead")|*O3EComplexType*|5||ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vitocal-250)|
 |**1044**|**SecondaryCentralHeatingPump**|RawCodec|2||ro||
 |**1047**|**TimeSeriesRecordedFlowTemperatureSensor**|RawCodec|11||ro||
 |**1084**|**FlowTemperatureMinimumMaximumLimit**|RawCodec|4||**rw**||
@@ -13786,7 +13808,7 @@
 |**1235**|**GatewayRemoteVisibleFiveSix**|RawCodec|68||ro||
 |**1236**|**GatewayRemoteVisibleSevenEight**|RawCodec|68||ro||
 |**1237**|**GatewayRemoteVisibleNineTen**|RawCodec|68||ro||
-|**1238**|**AvailableActorSensorComponents**|RawCodec|31||ro||
+|**1238**|[**AvailableActorSensorComponents**](## "Actuators and sensors fitted to this device, listed by their data point numbers")|*O3EList*|31||ro||
 |**1239**|**ActorSensorTest**|RawCodec|2||ro||
 |**1240**|**CentralHeatingPumpMode**|O3EByteVal|1||ro||
 |**1241**|**MixerOneCircuitPumpMode**|O3EByteVal|1||ro||
@@ -14764,7 +14786,7 @@
 |**2623**|**SeasonalEnergyEfficiencyRatioCooling**|*O3EComplexType*|9||ro||
 |**2624**|**SeasonalCoefficientOfPerformanceDomesticHotWater**|*O3EComplexType*|9||ro||
 |**2625**|**SeasonalCoefficientOfPerformanceHeatingAndDomesticHotWater**|*O3EComplexType*|9||ro||
-|**2626**|**MaximumPowerElectricalHeater**|O3EInt32|4||ro||
+|**2626**|**MaximumPowerElectricalHeater**|O3EInt32|4|W|ro||
 |**2627**|**CompressorStartUpTimer**|O3EInt16|2||ro||
 |**2629**|**DesiredThermalCapacity**|O3EInt32|4||ro||
 |**2630**|**CompressorMinMaxSpeedHeating**|*O3EComplexType*|4||ro||
@@ -14827,7 +14849,7 @@
 |**2805**|**InverterSelfTestResultThree**|RawCodec|151||ro||
 |**2806**|[**RefrigerationCircuitOperationMode**](## "Actual operating mode of the refrigeration circuit")|*O3EComplexType*|2||ro||
 |**2807**|**InverterHousingTemperature**|RawCodec|9||ro||
-|**2808**|**InverterInternalPowerModuleTemperature**|RawCodec|9||ro||
+|**2808**|**InverterInternalPowerModuleTemperature**|*O3EComplexType*|9||ro||
 |**2809**|**PumpMinSpeedConfiguration**|RawCodec|1||ro||
 |**2810**|**CentralHeatingPumpFeedbackSignalHandlingMode**|RawCodec|1||ro||
 |**2826**|**FuelCellNetworkSystemProtectionErrorHistory**|RawCodec|40||ro||
@@ -14996,7 +15018,7 @@
 |**3115**|**DeviceDigitalOutputThreeValueStatistical**|RawCodec|8||ro||
 |**3116**|**DeviceDigitalOutputFourValueStatistical**|RawCodec|8||ro||
 |**3117**|**DeviceDigitalOutputFiveValueStatistical**|RawCodec|8||ro||
-|**3119**|**RefrigerantCircuitFourWayValveStatistical**|RawCodec|8||ro||
+|**3119**|**RefrigerantCircuitFourWayValveStatistical**|*O3EComplexType*|8||ro||
 |**3120**|**CompressorCrankCaseHeaterStatistical**|RawCodec|8||ro||
 |**3129**|**FanDuctHeaterStatistical**|RawCodec|8||ro||
 |**3134**|**DomesticHotWaterCirculationPumpStatistical**|RawCodec|8||**rw**||
@@ -15029,4 +15051,5 @@
 |**3369**|[**ElectricalActivePowerConsumptionLimitationSettings**](## "{0: Without \u00a714a EnWG, 1: \u00a714a EnWG Static, 2: \u00a714a EnWG Digital Contacts, 3: \u00a714a EnWG EEBUS, 4: \u00a714a EnWG HEMS}")|O3EEnum|1||ro||
 |**3370**|**ElectricalActivePowerConsumptionLimitationSettingsConfiguration**|RawCodec|4||ro||
 |**3384**|**ElectricalActivePowerConsumptionLimitationDefaultValue**|*O3EComplexType*|4||ro||
+|**3737**|[**AllengraSensorOutdoorUnit**](## "Flow rate in the heating water circuit, measured at the outdoor unit")|*O3EComplexType*|3||ro||
 

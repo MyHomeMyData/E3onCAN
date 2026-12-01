@@ -202,6 +202,27 @@ def test_circuit_names_end_at_first_nul(tmp_path, did, name, raw, expected):
     assert parse(proc.stdout) == [(str(did), name, expected)]
 
 
+@pytest.mark.parametrize("did, name, raw", [
+    (627, "CentralHeatingOneCircuitName", b"UG\x00"),                 # 3 bytes, single frame
+    (627, "CentralHeatingOneCircuitName", b"HK1\x00"),                # 4 bytes, single frame
+    (627, "CentralHeatingOneCircuitName", b"HK11\x00"),               # 5 bytes, multi frame
+    (628, "CentralHeatingTwoCircuitName", b"Heizkreis 1\x00"),        # 12 bytes
+    (631, "CentralHeatingFiveCircuitName", b"Heizkreis 5\x00"),       # 12 bytes
+    (631, "CentralHeatingFiveCircuitName", b"EG" + bytes(38)),        # 40 bytes, general data point
+    (634, "CentralHeatingEightCircuitName", "Bäder".encode() + b"\x00"),
+])
+def test_circuit_names_with_variable_length(tmp_path, did, name, raw):
+    frames = single_frame(did, list(raw)) if len(raw) <= 4 else multi_frame(did, list(raw))
+    proc = run_collect(tmp_path, dump((0x451, frames)), "-dev", "vx3")
+    assert parse(proc.stdout) == [(str(did), name, raw.split(b"\x00")[0].decode())]
+
+
+def test_variable_length_is_limited_by_general_data_point(tmp_path):
+    raw = b"x" * 40 + b"\x00"
+    proc = run_collect(tmp_path, dump((0x451, multi_frame(627, list(raw)))), "-dev", "vx3")
+    assert parse(proc.stdout) == [("627", "Unknown", {"Error": "No codec found for did", "Did": 627, "Raw": raw.hex()})]
+
+
 def test_read_filters_dids(tmp_path):
     lines = dump((0x451, single_frame(DID_A, [1])), (0x451, multi_frame(DID_B, PAYLOAD_B)), (0x451, single_frame(DID_C, [3])))
     _, values = run_raw(tmp_path, lines, "-dev", "vx3", "-r", f"{DID_B},{hex(DID_C)}")

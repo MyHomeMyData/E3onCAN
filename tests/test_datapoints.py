@@ -17,6 +17,15 @@ variants = [
     (did, didLen, codec)
     for did, codecs in variantIdentifiers["dids"].items()
     for didLen, codec in codecs.items()
+    if didLen != 0
+]
+
+# length 0 marks a data point with variable length
+variable_length_variants = [
+    (did, codec)
+    for did, codecs in variantIdentifiers["dids"].items()
+    for didLen, codec in codecs.items()
+    if didLen == 0
 ]
 
 
@@ -40,6 +49,14 @@ def test_variant_key_matches_codec_length(did, didLen, codec):
 @pytest.mark.parametrize("did, didLen, codec", variants)
 def test_variant_length_matches_sum_of_subtypes(did, didLen, codec):
     assert _calc_codec_length(codec) == didLen, f"Did {did}"
+
+
+@pytest.mark.parametrize("did, codec", variable_length_variants)
+def test_variable_length_variant(did, codec):
+    # the length of the general data point is the upper limit
+    assert isinstance(codec, Open3Ecodecs.O3EUtf8), f"Did {did}"
+    assert codec.string_len == 0
+    assert commonIdentifiers["dids"][did].string_len > 0
 
 
 @pytest.mark.parametrize("did", variantIdentifiers["dids"])

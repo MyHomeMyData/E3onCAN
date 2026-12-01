@@ -348,6 +348,11 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
     ### **WORK IN PROGRESS**
 -->
 
+### 0.7.0 (2026-11-28)
+* (MyHomeMyData) Updated list of data points to version 20261128 (common) and 20261127 (variants) as used by open3e v0.7.13
+* (MyHomeMyData) Support of data points with variable length: DIDs 627-634 `CentralHeating<n>CircuitName` are decoded for any length up to 40 bytes (text plus terminating NUL), previously only for 12 and 40 bytes — see [open3e discussion 415](https://github.com/open3e/open3e/discussions/415)
+* (MyHomeMyData) Length of DIDs 631-634 changed from 12 to 40 bytes like DIDs 627-630
+
 ### 0.6.2 (2026-11-04)
 * (MyHomeMyData) Fixed O3EUtf8 decoding: strings now end at the first NUL byte. Leftover bytes behind it caused a UnicodeDecodeError, e.g. for DID 628 CentralHeatingTwoCircuitName — see [open3e issue 409](https://github.com/open3e/open3e/issues/409)
 
