@@ -336,6 +336,16 @@ python3 -m pytest
 ```
 Tests also run automatically on GitHub for pushes and pull requests to `main` and `develop`.
 
+## Sync with open3e
+
+Codecs, data points and enums are taken over from [open3e](https://github.com/open3e/open3e). The script `tools/sync_open3e.py` downloads them and adapts the imports:
+
+```
+python3 tools/sync_open3e.py --check     # only compare with open3e branch develop
+python3 tools/sync_open3e.py             # update files from open3e branch develop
+python3 tools/sync_open3e.py -b master   # update files from open3e branch master
+```
+
 ## Donate
 
 <a href="https://www.paypal.com/donate/?hosted_button_id=WKY6JPYJNCCCQ"><img src="https://raw.githubusercontent.com/MyHomeMyData/E3onCAN/main/bluePayPal.svg" height="40"></a>  
