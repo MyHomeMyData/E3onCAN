@@ -358,6 +358,12 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
     ### **WORK IN PROGRESS**
 -->
 
+### 0.7.1 (2026-12-18)
+* (MyHomeMyData) Updated list of data points to version 20261212 (common) as used by open3e v0.9.0. Variants are unchanged (version 20261127)
+* (MyHomeMyData) DIDs 1439-1445 `NoiseReductionTimeSchedule<Day>` and DID 2540 `NoiseReductionSettings` are decoded now, previously raw data
+* (MyHomeMyData) DID 2369 `HeatPumpCompressorStatistical`: added compressor speeds `RpsMin`, `RpsMax` and `RpsAvg`
+* (MyHomeMyData) **Attention:** Output and MQTT topics of these DIDs change. DIDs 2369 and 2370: `starts` and `hours` are 32 bit values now, fields `Unknown2` and `Unknown3` are gone (2369: also `Unknown1`)
+
 ### 0.7.0 (2026-11-28)
 * (MyHomeMyData) Updated list of data points to version 20261128 (common) and 20261127 (variants) as used by open3e v0.7.13
 * (MyHomeMyData) Support of data points with variable length: DIDs 627-634 `CentralHeating<n>CircuitName` are decoded for any length up to 40 bytes (text plus terminating NUL), previously only for 12 and 40 bytes — see [open3e discussion 415](https://github.com/open3e/open3e/discussions/415)
