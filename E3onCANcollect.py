@@ -30,7 +30,7 @@ import E3onCANdatapointsE3100CB
 import Open3Ecodecs
 import E3onCANcodecs
 
-pgm_ver_str = 'V0.7.0 (2026-11-28)'
+pgm_ver_str = 'V0.7.1 (2026-12-18)'
 
 tsNextDecoding = {}
 
