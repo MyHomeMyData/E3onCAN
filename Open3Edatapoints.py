@@ -367,7 +367,7 @@ dataIdentifiers = {
         1132 : O3EComplexType(97, "ViessmannIdentificationNumberListInternal", [O3EByteVal(1, "Count"), O3EUtf8(16, "VIN1"), O3EUtf8(16, "VIN2"), O3EUtf8(16, "VIN3"), O3EUtf8(16, "VIN4"), O3EUtf8(16, "VIN5"), O3EUtf8(16, "VIN6")], acc="ro"),
         1136 : RawCodec(4, "SolarProperty", acc="ro"),
         1137 : O3EByteVal(1, "ServiceModeActivation", acc="ro"),
-        1138 : RawCodec(1, "AccentLedBar", acc="ro"),
+        1138 : RawCodec(1, "AccentLedBar", acc="rw"),
         1139 : O3EComplexType(7, "CentralHeatingCurveAdaptionParameter", [O3EInt16(2, "TemperatureHigh", signed=True, unit="°C"), O3EInt16(2, "TemperatureLow", signed=True, unit="°C"), RawCodec(3, "Unknown")], acc="rw"),
         1165 : O3EByteVal(1, "BackendConnectionStatus", acc="ro"),
         1166 : RawCodec(5, "ResetDtcHistory", acc="ro"),

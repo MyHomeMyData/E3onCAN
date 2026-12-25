@@ -2220,7 +2220,7 @@
 | |- VIN6|O3EUtf8|16||||
 |**1136**|**SolarProperty**|RawCodec|4||ro||
 |**1137**|**ServiceModeActivation**|O3EByteVal|1||ro||
-|**1138**|**AccentLedBar**|RawCodec|1||ro||
+|**1138**|**AccentLedBar**|RawCodec|1||**rw**||
 |**1139**|**CentralHeatingCurveAdaptionParameter**|*O3EComplexType*|7||**rw**||
 | |- TemperatureHigh|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
 | |- TemperatureLow|O3EInt16|2|[°C](## "°C or °F (system configuration)")|||
@@ -13800,7 +13800,7 @@
 |**1132**|**ViessmannIdentificationNumberListInternal**|*O3EComplexType*|97||ro||
 |**1136**|**SolarProperty**|RawCodec|4||ro||
 |**1137**|**ServiceModeActivation**|O3EByteVal|1||ro||
-|**1138**|**AccentLedBar**|RawCodec|1||ro||
+|**1138**|**AccentLedBar**|RawCodec|1||**rw**||
 |**1139**|**CentralHeatingCurveAdaptionParameter**|*O3EComplexType*|7||**rw**||
 |**1165**|**BackendConnectionStatus**|O3EByteVal|1||ro||
 |**1166**|**ResetDtcHistory**|RawCodec|5||ro||
