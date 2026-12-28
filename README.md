@@ -358,6 +358,15 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
     ### **WORK IN PROGRESS**
 -->
 
+### 0.7.2 (2026-12-28)
+* (MyHomeMyData) Updated list of data points to version 20261228 (common) and 20261227 (variants) as used by open3e v0.11.0
+* (MyHomeMyData) **Attention:** Output and MQTT topics of these DIDs change:
+  * DID 272 `DomesticHotWaterFlowSensor` is decoded now, previously raw data
+  * DID 386 `DiverterValveTargetPosition` is an enum now, e.g. `{"ID": 2, "Text": "DomesticHotWater"}` instead of `2`
+  * DID 1138 `AccentLedBar` is an enum now, e.g. `{"ID": 1, "Text": "On"}` instead of `"01"`. Thanks to PoleTransformer, see [PR #36](https://github.com/MyHomeMyData/E3onCAN/pull/36)
+  * DID 1606 `IntervalStrategyProperties`: `IntegralValue` is scaled by 1/10 now, e.g. 50.0 instead of 500
+* (MyHomeMyData) Added variants for Vitodens: DIDs 257, 259, 261-266, 961, 1047 and 1093
+
 ### 0.7.1 (2026-12-18)
 * (MyHomeMyData) Updated list of data points to version 20261212 (common) as used by open3e v0.9.0. Variants are unchanged (version 20261127)
 * (MyHomeMyData) DIDs 1439-1445 `NoiseReductionTimeSchedule<Day>` and DID 2540 `NoiseReductionSettings` are decoded now, previously raw data
