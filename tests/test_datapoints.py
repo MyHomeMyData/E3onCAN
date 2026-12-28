@@ -48,7 +48,13 @@ def test_variant_key_matches_codec_length(did, didLen, codec):
 
 @pytest.mark.parametrize("did, didLen, codec", variants)
 def test_variant_length_matches_sum_of_subtypes(did, didLen, codec):
-    assert _calc_codec_length(codec) == didLen, f"Did {did}"
+    if isinstance(codec, Open3Ecodecs.O3EList):
+        # header (e.g. count) followed by a whole number of list entries
+        *header, entry = codec.subTypes
+        entries_len = didLen - sum(_calc_codec_length(sub) for sub in header)
+        assert entries_len > 0 and entries_len % _calc_codec_length(entry) == 0, f"Did {did}"
+    else:
+        assert _calc_codec_length(codec) == didLen, f"Did {did}"
 
 
 @pytest.mark.parametrize("did, codec", variable_length_variants)
